@@ -163,13 +163,13 @@ M.forEach(m=>m.next=next(m));
 const dday=m=>Math.round((m.next-today)/864e5),key=m=>m.next.getMonth()*100+m.next.getDate();
 const md=m=>String(m.next.getMonth()+1).padStart(2,'0')+'.'+String(m.next.getDate()).padStart(2,'0');
 const birth=m=>m.생년월일?m.생년월일.replace(/-/g,'.')+(m.음력?` (음력${m.next?', 다가오는 양력 '+md(m):''})`:''):'';
-const work=m=>[m.직장,m.직책].filter(Boolean).join(' · ')||'직장 미입력';
+const work=m=>[m.직장,m.직책].filter(Boolean).join(' · ');
 $('#meta').textContent=`총 ${M.length}명 · 연락처 ${M.filter(m=>m.전화).length}명 등록 · ${D.date} 기준`;
 const av=m=>`<div class="av" aria-hidden="true">${m.사진?`<img src="${esc(m.사진)}" alt="">`:esc(m.이름.slice(-2))}</div>`;
 function gu(a){const w=String(a||'').trim().replace(/^\(\d{5}\)\s*|^\d{5}\s+/,'').split(/\s+/),s=(w[0]||'').replace(/(특별자치시|특별자치도|특별시|광역시)$/,'').replace(/^(서울|부산|대구|인천|광주|대전|울산|세종)시$/,'$1').replace(/^(경기|강원|제주)도$/,'$1').replace(/^(충청|전라|경상)([남북])도$/,(m,x,y)=>({충청:'충',전라:'전',경상:'경'})[x]+y),o=[s];for(const x of w.slice(1,3)){if(!/[시군구]$/.test(x))break;o.push(x)}const D='([가-힣]+\\d*(?:동|읍|면)|[가-힣]+\\d가)(?=[\\s,)]|$)',v=w.slice(o.length).join(' '),q=new RegExp('\\('+D).exec(v)||new RegExp('(?:^|[\\s(,])'+D).exec(v);if(q)o.push(q[1]);return o.length>1||/[시군구]$/.test(w[0])||s==='세종'?o.join(' '):''}
 function card(m){const L=(t,v)=>`<div><dt>${t}</dt><dd>${v||'<span class="none">미입력</span>'}</dd></div>`,p=m.전화&&m.전화.replace(/\D/g,'');
 return `<article class="card"><div class="top">${av(m)}<div><button class="nm" data-id="${m.id}">${esc(m.이름)}</button>${m.임원?`<span class="of">${esc(m.임원.replace('모임',''))}</span>`:''}<p class="sub">${m.기수}기 · ${esc(MAJ[m.전공]||m.전공)}</p></div></div>
-<p class="job">${esc(m.직장)||'<span class="none">직장 미입력</span>'}${gu(m.주소)?` <span class="gu">${esc(gu(m.주소))}</span>`:''}</p><p class="sub">${esc([m.부서,m.직책].filter(Boolean).join(' · '))}</p>
+<p class="job">${esc(m.직장)}${gu(m.주소)?` <span class="gu">${esc(gu(m.주소))}</span>`:''}</p><p class="sub">${esc([m.부서,m.직책].filter(Boolean).join(' · '))}</p>
 <dl>${L('생일',esc(birth(m)))}${L('전화',p&&`<a href="tel:${p}">${esc(m.전화)}</a>`)}${m.유선전화?L('회사',`<a href="tel:${m.유선전화.replace(/\D/g,'')}">${esc(m.유선전화)}</a>`):''}${m.팩스?L('팩스',esc(m.팩스)):''}${L('메일',m.이메일&&`<a href="mailto:${esc(m.이메일)}">${esc(m.이메일)}</a>`)}${m.주소?L('주소',`<a href="https://map.naver.com/p/search/${encodeURIComponent(m.주소.replace(/\(.*$/,'').replace(/\s*\d+(\s*[~,]\s*\d+)*(층|호).*$/,'').trim())}" target="_blank" rel="noreferrer">${esc(m.주소)}<span class="way">네이버 지도 길찾기</span></a>`):''}${m.활동?L('활동',esc(m.활동)):''}</dl>
 ${p?`<div class="acts"><a class="act main" href="tel:${p}">전화</a><a class="act" href="sms:${p}">문자</a><button class="act" data-vcf="${m.id}">연락처 저장</button><button class="act m info" data-id="${m.id}">상세 정보</button></div>`:''}</article>`}
 const row=(m,d)=>`<button class="row" data-id="${m.id}">${d?`<span class="d">${d}</span>`:''}<span><b>${esc(m.이름)}</b> ${m.기수}기<small>${esc(work(m))}</small></span></button>`;
