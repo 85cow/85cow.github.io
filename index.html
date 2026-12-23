@@ -152,7 +152,7 @@ const ZONES=['CBD','GBD','YBD','서울 기타','경기·인천','기타 지역',
 const uniq=k=>[...new Set(M.map(m=>m[k]))].sort((a,b)=>typeof a==='number'?a-b:ko(a,b));
 const blank={기수:'',전공:'',업종:'',권역:''};let F={...blank},Q='';
 const hasZone=M.filter(m=>m.주소).length>=5;
-const SH={list:'명부',meet:'모임',bday:'생일',ind:'업종',gen:'기수',zone:'권역'};let open=false;const TABS=[['list','전체 명부'],['meet','모임'],['bday','생일'],['ind','업종별'],['gen','기수·전공']];if(hasZone)TABS.splice(1,0,['zone','권역별']);
+const SH={list:'명부',meet:'모임',bday:'생일',ind:'업종',gen:'기수',zone:'권역'};let open=false;const TABS=[['list','전체 명부'],['meet','모임'],['bday','생일'],['gen','기수·전공']];
 const today=new Date();today.setHours(0,0,0,0);
 const LF=new Intl.DateTimeFormat('en-u-ca-dangi',{month:'numeric',day:'numeric'});
 const lunar=d=>{const p=LF.formatToParts(d),g=k=>(p.find(x=>x.type===k)||{}).value;return g('month')+'-'+g('day')};
